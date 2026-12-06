@@ -43,6 +43,12 @@ Các quy định:
 - Không tạo .md, .txt, .xlsx hay .pdf trong thư mục dự án, trừ khi người dùng yêu cầu.
 - Nếu không ghi được file Word vì file đang mở, báo người dùng đóng file rồi chạy lại.
 
+## Git (anh chỉ đạo 06/12/2026)
+
+- Thư mục này là repo git **chỉ chứa skill, công cụ và CLAUDE.md** (`.gitignore` dạng danh sách cho phép: `.claude/skills/`, `.claude/tools/`, `CLAUDE.md`).
+- Tạo hoặc sửa skill / công cụ → **bắt buộc** commit file đó và push ngay, không cần hỏi.
+- **Không** đưa lên git phiếu KCS, hồ sơ dự án, quy tắc / checklist / sổ (`00-CHUNG`, `01-DU AN`): các thư mục này đồng bộ bằng OneDrive.
+
 ## Cấu trúc thư mục
 
 ```
