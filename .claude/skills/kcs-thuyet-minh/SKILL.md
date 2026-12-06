@@ -92,6 +92,9 @@ Phân loại lỗi theo mức độ: Nghiêm trọng, Quan trọng và Thông th
 
 ## 7. Áp dụng trong thư mục KCS (em bổ sung)
 
+Phần chung của mọi loại KCS (nguyên tắc, nạp quy tắc, tra tiêu chuẩn, phiếu, sổ theo dõi, lỗi lặp lại, xử lý khi anh sửa phiếu):
+**skill `kcs-kiem-tra`**. Đối chiếu thuyết minh với bản vẽ / bảng tính dùng thêm điểm soát của `kcs-ban-ve` mục 3 và `kcs-bang-tinh` mục 3.
+
 **Trước khi KCS** (theo `CLAUDE.md`): đọc lại QT-xx, checklist áp dụng, Sổ lỗi lặp lại bằng `.claude\tools\doc-word.ps1`
 (ghi ngày sửa của từng file vào đầu báo cáo); đọc `CLAUDE.md` của dự án; file Word không đọc được thì dừng và báo anh.
 Chỉ truy cập thư mục được phép; không thấy file thuyết minh thì hỏi đường dẫn.

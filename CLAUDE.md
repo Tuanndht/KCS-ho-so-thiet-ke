@@ -2,7 +2,7 @@
 
 ## Trình tự bắt buộc mỗi lần KCS
 
-1. **Trước khi KCS:** đọc lại quy trình (`.claude\skills\kcs-kiem-tra\SKILL.md`; KCS chi tiết thêm `.claude\skills\kcs-chi-tiet\SKILL.md`; KCS thuyết minh dự án dùng `.claude\skills\kcs-thuyet-minh\SKILL.md`), quy tắc QT, checklist CL áp dụng và Sổ lỗi lặp lại. Luôn đọc lại, không dùng nội dung nhớ từ lần trước. Phạm vi (tổng thể, chi tiết, bảng tính, đường) và hình thức phiếu (riêng hay gộp) theo yêu cầu của trưởng nhóm cho từng dự án; chưa rõ thì hỏi.
+1. **Trước khi KCS:** đọc lại quy trình chung `.claude\skills\kcs-kiem-tra\SKILL.md` **và** skill riêng của loại hồ sơ: bản vẽ (tổng thể cầu, đường) `kcs-ban-ve`, chi tiết hạng mục `kcs-chi-tiet`, bảng tính `kcs-bang-tinh`, thuyết minh `kcs-thuyet-minh` (thư mục `.claude\skills\<tên>\SKILL.md`), quy tắc QT, checklist CL áp dụng và Sổ lỗi lặp lại. Luôn đọc lại, không dùng nội dung nhớ từ lần trước. Phạm vi (tổng thể, chi tiết, bảng tính, đường) và hình thức phiếu (riêng hay gộp) theo yêu cầu của trưởng nhóm cho từng dự án; chưa rõ thì hỏi.
 2. **Khi KCS:** checklist và Sổ lỗi lặp lại chỉ là các lỗi cơ bản hay gặp, là mức tối thiểu. Ngoài ra phải tự xem xét:
    - **Tính logic:** số liệu, cao độ, kích thước, trình tự thi công khép kín và nhất quán giữa các tài liệu.
    - **Tính hợp lý:** giải pháp kết cấu, sơ đồ nhịp, móng, biện pháp thi công có phù hợp điều kiện địa hình, địa chất, thủy văn, thi công không; kích thước, hàm lượng thép, khối lượng có bất thường không.

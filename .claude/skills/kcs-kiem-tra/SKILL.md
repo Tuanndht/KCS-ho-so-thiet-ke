@@ -1,9 +1,9 @@
 ---
 name: kcs-kiem-tra
-description: KCS hồ sơ thiết kế cầu đường (bản vẽ cầu, đường, bảng tính, khối lượng) theo quy tắc, checklist Word và Sổ lỗi lặp lại; phạm vi và hình thức đầu ra (KCS tổng thể, chi tiết, hoặc cả hai; phiếu chung hay riêng) theo yêu cầu của trưởng nhóm cho từng dự án; xuất phiếu KCS Word A4 ngang, cập nhật sổ theo dõi, đề xuất lỗi lặp lại chờ duyệt; xử lý khi trưởng nhóm sửa phiếu. Dùng khi người dùng yêu cầu kiểm tra, KCS, soát hồ sơ của một dự án trong 01-DU AN.
+description: Quy trình CHUNG của mọi loại KCS hồ sơ thiết kế cầu đường - nguyên tắc, nạp quy tắc QT / checklist / Sổ lỗi lặp lại, tra tiêu chuẩn bằng thư viện số, phân mức A/B/C/NV, xuất phiếu KCS Word A4 ngang, sổ theo dõi, đề xuất lỗi lặp lại chờ duyệt, xử lý khi trưởng nhóm sửa phiếu; chọn skill riêng theo loại hồ sơ (kcs-ban-ve, kcs-bang-tinh, kcs-thuyet-minh, kcs-chi-tiet). Dùng khi người dùng yêu cầu kiểm tra, KCS, soát hồ sơ của một dự án trong 01-DU AN (đọc kèm skill riêng của loại hồ sơ).
 ---
 
-# KCS hồ sơ thiết kế
+# KCS hồ sơ thiết kế - quy trình chung
 
 Xưng hô: gọi người dùng là **anh**, xưng **em**. Người KCS mặc định: Tuannd (trưởng nhóm).
 
@@ -16,14 +16,16 @@ Xưng hô: gọi người dùng là **anh**, xưng **em**. Người KCS mặc đ
 - **Quyết định của trưởng nhóm là cuối cùng:** lỗi anh đã xóa khỏi phiếu thì không tự đưa lại; anh nói không cập nhật sổ lỗi (vd công trình nhỏ) thì không lập đề xuất cho dự án đó.
 
 ## B. Phạm vi và hình thức đầu ra - theo yêu cầu từng dự án
-Anh sẽ yêu cầu riêng cho từng dự án. Làm đúng yêu cầu; **chưa rõ thì hỏi** trước khi làm:
-| Loại | Nội dung | Skill / checklist |
-|---|---|---|
-| KCS tổng thể cầu | Giải pháp, cao độ, kích thước chung, số lượng, liên kết, vật liệu, khối lượng tổng thể | CL-03 Phần 0 + A; mục C này |
-| KCS tổng thể đường | Bình đồ, trắc dọc, trắc ngang, áo đường, thoát nước, TCGT, ĐBGT | CL-04; mục C này |
-| KCS bảng tính | Số liệu đầu vào, tải trọng, tổ hợp, nội lực, kiểm toán theo TCVN 11823 | CL-02; mục C này |
-| KCS chi tiết `<hạng mục>` | 6 nội dung: hình học, cao độ - cọc, bê tông (2%), thống kê thép, khối lượng thép (5%), hàm lượng thép | **skill `kcs-chi-tiet`** |
-Luôn kèm CL-05 (đối chiếu chéo) khi có từ 2 loại tài liệu.
+Anh sẽ yêu cầu riêng cho từng dự án. Làm đúng yêu cầu; **chưa rõ thì hỏi** trước khi làm.
+Mỗi loại KCS có **skill riêng** (đọc skill riêng + file này; file này là phần chung):
+| Loại | Nội dung | Skill riêng | Checklist |
+|---|---|---|---|
+| KCS bản vẽ (tổng thể cầu, đường) | Cầu: giải pháp, cao độ, kích thước chung, số lượng, liên kết, vật liệu, khối lượng tổng thể. Đường: bình đồ, trắc dọc, trắc ngang, áo đường, thoát nước, TCGT, ĐBGT | **`kcs-ban-ve`** | CL-03 Phần 0 + A; CL-04 |
+| KCS chi tiết `<hạng mục>` | 6 nội dung: hình học, cao độ - cọc, bê tông (2%), thống kê thép, khối lượng thép (5%), hàm lượng thép | **`kcs-chi-tiet`** | CL-03 B0 + B |
+| KCS bảng tính | Số liệu đầu vào, tải trọng, tổ hợp, nội lực, kiểm toán theo TCVN 11823; tính lại độc lập | **`kcs-bang-tinh`** | CL-02 |
+| KCS thuyết minh | Chính tả, logic, sót dự án khác, pháp lý, tiêu chuẩn, đối chiếu bản vẽ / bảng tính; đánh dấu trên bản sao Word | **`kcs-thuyet-minh`** | (theo skill) |
+| Đối chiếu nhanh | Thống nhất số liệu giữa các tài liệu | `kcs-doi-chieu` | CL-05 |
+Luôn kèm CL-05 (đối chiếu chéo) khi có từ 2 loại tài liệu. Yêu cầu chung chung "KCS dự án X" mà hồ sơ có nhiều loại → hỏi anh làm loại nào, phiếu chung hay riêng.
 
 **Hình thức phiếu** (theo yêu cầu): mỗi loại một phiếu riêng, hoặc gộp nhiều loại vào một phiếu chung (vd cầu + đường chung, bảng tính riêng). Khi gộp:
 - `HANG_MUC` ghi chung (vd "Kết cấu cầu và đường hai đầu cầu - KCS tổng thể"), `LAN_NOP` ghi đủ các file, `QUY_TAC` ghi đủ CL và tiêu chuẩn.
@@ -61,10 +63,8 @@ Luôn kèm CL-05 (đối chiếu chéo) khi có từ 2 loại tài liệu.
 5. **Phân mức:** A an toàn, chịu lực, cao độ khống chế, vi phạm tiêu chuẩn; B sai, lệch số liệu, khối lượng; C hình thức; NV thiếu dữ liệu.
 6. Lần nộp L2+: đọc phiếu cũ và `03-Phan hoi`, đưa lỗi cũ vào phiếu mới với trạng thái O/C.
 
-**Điểm cần soát theo loại hồ sơ (kinh nghiệm đã gặp):**
-- *Cầu tổng thể:* lý trình cầu giữa thuyết minh, chính diện, trắc dọc; bề rộng, dốc ngang mố/trụ so với BTC; cao độ mũi cọc, L cọc giữa BTC, bản vẽ cọc, BPTC; khối lượng nhân sai số cấu kiện; ghi chú chung khác bản vẽ chi tiết; số liệu sao chép dự án khác (đường dẫn file ở lề, cao độ lạ).
-- *Đường:* đối chiếu phần tiếp giáp cầu (siêu cao, mở rộng có lấn lên cầu không; dốc ngang cuối cầu); yếu tố đường cong (K ≥ L1 + L2, T, P, K tính lại); chiều dài vuốt nối so với đoạn tuyến thực tế; tiêu chí thiết kế (cấp, tốc độ, tải trục, Eyc); số làn ghi so với vạch sơn; cọc tiêu, hộ lan; ĐBGT có theo điều kiện thực tế không.
-- *Bảng tính dầm:* hệ số phân bố dầm biên phải lấy max(đòn bẩy x hệ số làn, công thức); số tao mất dính bám (≤ 25% tổng, ≤ 40% mỗi hàng - TCVN 11823-5 Đ11.4.3); Ec, Eci theo TCVN 11823-5 Đ4.2.4; khs co ngót = 2.00 - 0.014H, khc từ biến = 1.56 - 0.008H; fr (0.63√f'c, 0.52√f'c chỉ cho Đ8.3.4.3); tọa độ mặt cắt kiểm tra khớp số liệu; cốt thép, cáp, vật liệu nhập trong bảng tính so với bản vẽ; bảng tính khe, gối (công thức, cấu tạo, chuyển vị thống nhất); thiếu bảng tính phần dưới, bản mặt cầu, lan can.
+**Điểm cần soát theo loại hồ sơ (kinh nghiệm đã gặp):** nằm trong skill riêng - bản vẽ cầu / đường: `kcs-ban-ve` mục 3;
+bảng tính (dầm, khe, gối...): `kcs-bang-tinh` mục 3; thuyết minh: `kcs-thuyet-minh`; chi tiết hạng mục: `kcs-chi-tiet`.
 
 ### C3. Xuất phiếu (Word, A4 ngang)
 Mẫu `00-CHUNG\03-Mau\Phieu KCS.docx`: thông tin (Dự án, Mã DA, Chủ đầu tư, Đơn vị thiết kế, Hạng mục, Bước TK, Lần nộp, Ngày kiểm, Người KCS - **không có ô Người lập**); tổng hợp số lỗi; bảng lỗi `STT | Nội dung lỗi | Kiểm tra | Mức độ | Trạng thái`; bảng II đối chiếu; phạm vi kiểm tra; ô ký Người KCS, Chủ nhiệm thiết kế.
