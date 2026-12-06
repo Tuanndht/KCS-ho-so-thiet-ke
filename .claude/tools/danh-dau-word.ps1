@@ -44,7 +44,6 @@ try {
     $w = New-Object IO.StreamWriter($n.Open(), (New-Object Text.UTF8Encoding($false)))
     $doc.Save($w); $w.Close()
   }
-  $entry = $zip.GetEntry('word/document.xml')
   $xml = Read-Part 'word/document.xml'
   $ns = New-Object Xml.XmlNamespaceManager($xml.NameTable); $ns.AddNamespace('w', $WNS)
   # so id cho ghi chu / thay doi: lon hon moi w:id dang co
