@@ -17,5 +17,6 @@ Tóm tắt nguyên tắc (chi tiết trong SKILL.md của repo):
 - Không trích từ trí nhớ; bảng phức tạp phải xem ảnh trang; `verified=1` chỉ khi đã đối chiếu.
 - Không tự sửa trị số bản in: cài như bản in + ghi lỗi in vào `TIEN_DO.md`; diễn giải → `verified=0`.
 - Trích dẫn bằng số trang IN; mỗi hàm ≥ 2 kiểm thử tính tay, đạt 100 %.
-- Thư viện đặt ở `<repo>\02-Thu vien\<nhóm>\<MA-NAM>\` (nhóm: `01-Tieu chuan thiet ke cau` hoặc `02-Tieu chuan duong`), công cụ tra là bản sao `scripts\tra_cuu.py` đặt tên theo mã (vd `qcvn07.py`).
+- Thư viện đặt ở `<repo>\02-Thu vien\<nhóm>\<MA-NAM>\` (nhóm cùng tên thư mục gốc trong `01-Tieu chuan`: `00-Quy chuan`, `01-Tieu chuan thiet ke cau`, `02-Tieu chuan duong`), công cụ tra là bản sao `scripts\tra_cuu.py` đặt tên theo mã (vd `qcvn07.py`).
 - File trung gian (raw.txt, ảnh trang) để trong scratchpad, không để trong thư mục KCS.
+- Nguồn là file Word (.docx): chuyển bản sao sang PDF bằng Word vào `<thư viện>\_nguon\` (bị .gitignore bỏ qua) rồi dựng; mẫu `00-Quy chuan\QCVN 41-2024` (`_xay_dung.py`).
