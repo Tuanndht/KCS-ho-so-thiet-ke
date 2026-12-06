@@ -34,6 +34,12 @@ Nhiệm vụ là kiểm tra toàn diện hồ sơ thuyết minh, đối chiếu 
 
 Quy tắc xử lý: Văn bản hết hiệu lực phải **gạch ngang, tô nền đỏ**; văn bản thay thế được bổ sung ngay sau đó bằng **chữ in đậm**. Nếu chưa xác định được văn bản thay thế, ghi rõ [CẦN XÁC MINH]. Phân biệt hết hiệu lực toàn bộ và một phần.
 
+**Trích văn bản thay thế (anh chỉ đạo 06/12/2026):** văn bản thay thế phải **trích y nguyên như dữ liệu anh đã cấp và số hóa**,
+tức chuỗi nguyên văn ở cột "Các luật, nghị định, văn bản đã nêu" của dòng tương ứng trong bảng Tham chiếu pháp lý
+(`phaply.py thay-the "<số hiệu cũ>"`, hoặc dòng "→ nguyên văn" của lệnh `kiem`). Không tự viết lại, rút gọn, thêm ngày hay
+sửa chính tả; dòng bảng có ⚠ (ghi "hoặc", thiếu ngày...) vẫn chép nguyên văn rồi ghi [CẦN XÁC MINH] phía sau.
+Văn bản không có trong bảng: không tự nêu văn bản thay thế từ trí nhớ, chỉ ghi [CẦN XÁC MINH].
+
 **2.4. Kiểm tra tiêu chuẩn, quy chuẩn**
 - Kiểm tra hiệu lực, phiên bản và phạm vi áp dụng của QCVN, TCVN, TCCS, AASHTO, ASTM và các tiêu chuẩn liên quan.
 - Kiểm tra sự phù hợp giữa tiêu chuẩn áp dụng với loại, cấp và quy mô công trình.
@@ -106,7 +112,8 @@ Chỉ truy cập thư mục được phép; không thấy file thuyết minh th�
 
 **Pháp lý (2.3) và tiêu chuẩn (2.4)** - cơ sở dữ liệu đã số hóa (repo TCVN11823, `git pull` trước):
 - `02-Thu vien\00-Phap ly\02-Khung tieu chuan\phaply.py kiem "<thuyết minh.docx>"`: liệt kê mọi văn bản / tiêu chuẩn viện dẫn với
-  mức `BI_THAY_THE` (→ gạch ngang nền đỏ + văn bản mới in đậm), `XEM_LAI` (văn bản sửa đổi văn bản cũ), `KHAC_NAM`, `NGOAI_KHUNG`,
+  mức `BI_THAY_THE` (→ gạch ngang nền đỏ + văn bản mới in đậm; trường `them` trong marks.json = **đúng chuỗi "→ nguyên văn"**
+  công cụ in ra, không viết lại; cũng dùng chuỗi đó trong ghi chú và bảng tổng hợp lỗi), `XEM_LAI` (văn bản sửa đổi văn bản cũ), `KHAC_NAM`, `NGOAI_KHUNG`,
   `KHONG_CO_TRONG_BANG` (→ [CẦN XÁC MINH], không kết luận hiệu lực từ trí nhớ). Dòng ⚠ `can_kiem` (bảng gốc ghi "trong phạm vi",
   "cần đối chiếu") → hết hiệu lực **một phần / chưa chắc** → ghi rõ, kèm [CẦN XÁC MINH].
 - Nội dung kỹ thuật tra thư viện số (TCVN 11823, 4054, 13592, QCVN 07...) theo bước tra tiêu chuẩn của skill `kcs-kiem-tra`; ghi điều, trang in.
