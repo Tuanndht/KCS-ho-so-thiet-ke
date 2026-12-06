@@ -113,9 +113,14 @@ Nghiêm trọng ≈ A (an toàn, chịu lực, pháp lý sai, vi phạm quy chu�
 Thông thường ≈ C (chính tả, trình bày); [CẦN XÁC MINH] ≈ NV. Ghi cả hai ký hiệu nếu dự án dùng phiếu KCS chung.
 
 **Đánh dấu Word** (mục 3): chép bản sao vào `01-DU AN\<Ma DA>\02-Ket qua KCS\` với tên `<tên gốc> - KCS - <yymmdd>.docx`;
-KHÔNG đụng file gốc. Định dạng bằng thuộc tính run của Word: nền vàng = `w:highlight yellow` + `w:b`; hết hiệu lực =
-`w:strike` + `w:shd fill FF0000`; văn bản thay thế = run mới in đậm chèn ngay sau. File gốc .doc → chuyển .docx bằng Word COM
+KHÔNG đụng file gốc. Dùng công cụ **`.claude\tools\danh-dau-word.ps1 -In <gốc> -Out <bản sao> -Data <marks.json>`**
+(mỗi mục `{"tim": "<đoạn chép đúng từ thuyết minh>", "kieu": "vang"|"het_hieu_luc", "them": "<chữ chèn sau, in đậm>", "lan": 1|"tat_ca"}`):
+nền vàng = `w:highlight yellow` + `w:b`; hết hiệu lực = `w:strike` + `w:shd fill FF0000`; "them" = run mới in đậm ngay sau
+(văn bản thay thế, `[CẦN XÁC MINH]`). Công cụ bỏ qua dòng mục lục (TOC), báo các mục KHÔNG THAY để sửa chuỗi `tim`.
+Sau khi đánh dấu: mở thử bằng Word (COM, chỉ đọc) để chắc file không lỗi XML. File gốc .doc → chuyển .docx bằng Word COM
 trong TEMP. File trung gian (script, JSON) để trong `$env:TEMP\kcs`, xóa sau khi xong. File đang mở thì báo anh đóng.
+Đặt tên báo cáo: `KCS-<Ma DA>-L<n>-<yymmdd>-TM.docx` (A4 dọc, `md-sang-word.ps1`); cột bảng lỗi: STT | Vị trí | Nội dung |
+Cơ sở đối chiếu | Kiến nghị xử lý | Mức. Lỗi của công cụ `phaply.py` phát hiện khi KCS → sửa thư viện + thêm kiểm thử, push repo TCVN11823.
 
 **Đầu ra** (mục 6, đều là Word theo `CLAUDE.md`): (1) bản sao thuyết minh đã đánh dấu; (2)-(4) bảng tổng hợp lỗi, danh mục văn bản /
 tiêu chuẩn đã kiểm tra, danh sách vấn đề chưa đủ cơ sở → viết Markdown trong TEMP rồi `md-sang-word.ps1`, hoặc phiếu KCS
