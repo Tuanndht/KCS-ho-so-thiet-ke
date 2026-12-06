@@ -63,6 +63,11 @@ Thực hiện KCS trên bản sao file Word gốc, giữ nguyên bố cục và 
 
 Không tự ý xóa hoặc sửa nội dung gốc. Chỉ đánh dấu và đề xuất nội dung thay thế để người dùng xem xét.
 
+**Ghi chú lý do bằng Track Changes (anh chỉ đạo 06/12/2026, bắt buộc từ nay):** bản sao KCS phải **bật Track Changes**;
+**mỗi chỗ tô vàng hoặc gạch đỏ đều có ghi chú (comment)** của Word gắn đúng đoạn đó, nêu: `[Lỗi <STT> - <mức>]` theo bảng
+tổng hợp, lý do (sai / mâu thuẫn / sót / chưa đủ cơ sở ở đâu), cơ sở đối chiếu (điều, trang, dòng bảng tham chiếu, trang bảng tính)
+và đề xuất sửa. Văn bản thay thế được chèn dưới dạng thay đổi được theo dõi (Insert) để người thiết kế Accept / Reject.
+
 ## 4. Báo cáo kết quả KCS
 
 Lập bảng tổng hợp các lỗi theo cấu trúc:
@@ -114,9 +119,12 @@ Thông thường ≈ C (chính tả, trình bày); [CẦN XÁC MINH] ≈ NV. Ghi
 
 **Đánh dấu Word** (mục 3): chép bản sao vào `01-DU AN\<Ma DA>\02-Ket qua KCS\` với tên `<tên gốc> - KCS - <yymmdd>.docx`;
 KHÔNG đụng file gốc. Dùng công cụ **`.claude\tools\danh-dau-word.ps1 -In <gốc> -Out <bản sao> -Data <marks.json>`**
-(mỗi mục `{"tim": "<đoạn chép đúng từ thuyết minh>", "kieu": "vang"|"het_hieu_luc", "them": "<chữ chèn sau, in đậm>", "lan": 1|"tat_ca"}`):
-nền vàng = `w:highlight yellow` + `w:b`; hết hiệu lực = `w:strike` + `w:shd fill FF0000`; "them" = run mới in đậm ngay sau
-(văn bản thay thế, `[CẦN XÁC MINH]`). Công cụ bỏ qua dòng mục lục (TOC), báo các mục KHÔNG THAY để sửa chuỗi `tim`.
+(mỗi mục `{"tim": "<đoạn chép đúng từ thuyết minh>", "kieu": "vang"|"het_hieu_luc", "them": "<chữ chèn sau, in đậm>",
+"lan": 1|"tat_ca", "ly_do": "[Lỗi <STT> - <mức>] <lý do>. <cơ sở>.\nĐề nghị <cách sửa>."}` - **`ly_do` bắt buộc cho mọi mục**,
+lập bảng tổng hợp lỗi TRƯỚC để có STT): nền vàng = `w:highlight yellow` + `w:b`; hết hiệu lực = `w:strike` + `w:shd fill FF0000`;
+"them" = run in đậm chèn dạng Track Changes (`w:ins`, tác giả "KCS - Claude"); `ly_do` = ghi chú Word gắn đúng đoạn;
+công cụ tự bật Track Changes trong file (`w:trackRevisions`). Công cụ bỏ qua dòng mục lục (TOC), báo các mục KHÔNG THAY
+để sửa chuỗi `tim`. Kiểm tra bằng Word COM: số Comments = số vị trí đánh dấu, `TrackRevisions = True`.
 Sau khi đánh dấu: mở thử bằng Word (COM, chỉ đọc) để chắc file không lỗi XML. File gốc .doc → chuyển .docx bằng Word COM
 trong TEMP. File trung gian (script, JSON) để trong `$env:TEMP\kcs`, xóa sau khi xong. File đang mở thì báo anh đóng.
 Đặt tên báo cáo: `KCS-<Ma DA>-L<n>-<yymmdd>-TM.docx` (A4 dọc, `md-sang-word.ps1`); cột bảng lỗi: STT | Vị trí | Nội dung |

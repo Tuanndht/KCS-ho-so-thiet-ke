@@ -7,10 +7,15 @@
 #   kieu "vang"         : to nen vang + in dam (loi chinh ta, logic, sot du an khac, ky thuat, [CAN XAC MINH])
 #   kieu "het_hieu_luc" : gach ngang + to nen do (van ban het hieu luc); "them" = van ban thay the (in dam)
 #   "them" voi kieu "vang" cung in dam + nen vang (vd " [CẦN XÁC MINH]").
+#   "ly_do": "<vi sao danh dau>" (BAT BUOC khi KCS thuyet minh, anh Tuannd chi dao 06/12/2026) -> ghi chu (comment)
+#            Word gan dung doan danh dau; xuong dong bang \n.
+# Track Changes: "them" duoc chen dang thay doi theo doi (w:ins, tac gia -TacGia); file bat san Track Changes
+#   (settings trackRevisions) de nguoi thiet ke sua tiep cung duoc ghi lai. Tat bang -KhongTheoDoi.
 # Tim trong moi doan van (ke ca trong bang), noi cac run lai de tim, tach run tai bien doan tim.
 # Ket qua: in so muc tim thay / KHONG THAY de nguoi dung sua chuoi "tim".
 param([Parameter(Mandatory=$true)][string]$In, [Parameter(Mandatory=$true)][string]$Out,
-      [Parameter(Mandatory=$true)][string]$Data)
+      [Parameter(Mandatory=$true)][string]$Data, [string]$TacGia = 'KCS - Claude', [string]$VietTat = 'KCS',
+      [switch]$KhongTheoDoi)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
@@ -25,12 +30,46 @@ if ((Resolve-Path $In).Path -eq [IO.Path]::GetFullPath($Out)) { throw 'Out trung
 Copy-Item -LiteralPath $In -Destination $Out -Force
 $marks = Get-Content -Raw -Encoding UTF8 $Data | ConvertFrom-Json
 
+$NGAY = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
 $zip = [IO.Compression.ZipFile]::Open((Resolve-Path $Out).Path, 'Update')
 try {
+  function Read-Part([string]$ten) {
+    $e = $zip.GetEntry($ten); if (-not $e) { return $null }
+    $r = New-Object IO.StreamReader($e.Open(), [Text.Encoding]::UTF8)
+    $d = New-Object Xml.XmlDocument; $d.PreserveWhitespace = $true; $d.LoadXml($r.ReadToEnd()); $r.Close(); $d
+  }
+  function Write-Part([string]$ten, $doc) {
+    $e = $zip.GetEntry($ten); if ($e) { $e.Delete() }
+    $n = $zip.CreateEntry($ten)
+    $w = New-Object IO.StreamWriter($n.Open(), (New-Object Text.UTF8Encoding($false)))
+    $doc.Save($w); $w.Close()
+  }
   $entry = $zip.GetEntry('word/document.xml')
-  $sr = New-Object IO.StreamReader($entry.Open(), [Text.Encoding]::UTF8)
-  $xml = New-Object Xml.XmlDocument; $xml.PreserveWhitespace = $true; $xml.LoadXml($sr.ReadToEnd()); $sr.Close()
+  $xml = Read-Part 'word/document.xml'
   $ns = New-Object Xml.XmlNamespaceManager($xml.NameTable); $ns.AddNamespace('w', $WNS)
+  # so id cho ghi chu / thay doi: lon hon moi w:id dang co
+  $ID = 1000
+  foreach ($a in $xml.SelectNodes('//@w:id', $ns)) { $v = 0; if ([int]::TryParse($a.Value, [ref]$v) -and $v -ge $ID) { $ID = $v + 1 } }
+  # phan ghi chu (comments.xml): nap neu co, tao moi neu chua
+  $cm = Read-Part 'word/comments.xml'
+  if (-not $cm) { $cm = New-Object Xml.XmlDocument; $cm.LoadXml("<?xml version=`"1.0`" encoding=`"UTF-8`" standalone=`"yes`"?><w:comments xmlns:w=`"$WNS`"/>") }
+  foreach ($a in $cm.SelectNodes('//@*[local-name()="id"]')) { $v = 0; if ([int]::TryParse($a.Value, [ref]$v) -and $v -ge $ID) { $ID = $v + 1 } }
+  $soGhiChu = 0
+  function Add-Comment([string]$noiDung) {
+    $c = $cm.CreateElement('w', 'comment', $WNS)
+    foreach ($kv in @(@('id', [string]$script:ID), @('author', $TacGia), @('date', $NGAY), @('initials', $VietTat))) {
+      [void]$c.SetAttribute($kv[0], $WNS, $kv[1]) }
+    foreach ($dong in ($noiDung -split "`n")) {
+      $p = $cm.CreateElement('w', 'p', $WNS); $r = $cm.CreateElement('w', 'r', $WNS); $t = $cm.CreateElement('w', 't', $WNS)
+      $t.InnerText = $dong; $sp = $cm.CreateAttribute('xml', 'space', $XNS); $sp.Value = 'preserve'; [void]$t.Attributes.Append($sp)
+      [void]$r.AppendChild($t); [void]$p.AppendChild($r); [void]$c.AppendChild($p)
+    }
+    [void]$cm.DocumentElement.AppendChild($c)
+    $script:soGhiChu++; $script:ID++; $script:ID - 1
+  }
+  function New-W([string]$ten, [string]$id) {
+    $el = $xml.CreateElement('w', $ten, $WNS); if ($id) { [void]$el.SetAttribute('id', $WNS, $id) }; $el
+  }
 
   function Get-RPr($r) {
     $p = $r.SelectSingleNode('w:rPr', $ns)
@@ -115,14 +154,31 @@ try {
         }
         if ($giua.Count -eq 0) { continue }
         foreach ($r in $giua) { Format-Run $r ([string]$m.kieu) }
+        $diemCuoi = $giua[-1]          # phan tu cuoi cua vung danh dau (de gan ghi chu)
         if ($m.them) {
           $cuoi = $giua[-1]; $moi = $cuoi.CloneNode($true)
           Set-Text $moi (' ' + [string]$m.them)
           $rPr = Get-RPr $moi
           foreach ($x in @('strike', 'shd', 'highlight')) { foreach ($o in @($rPr.SelectNodes("w:$x", $ns))) { [void]$rPr.RemoveChild($o) } }
           Format-Run $moi $(if ($m.kieu -eq 'vang') { 'vang' } else { 'dam' })
-          [void]$cuoi.ParentNode.InsertAfter($moi, $cuoi)
+          if ($KhongTheoDoi) {
+            [void]$cuoi.ParentNode.InsertAfter($moi, $cuoi); $diemCuoi = $moi
+          } else {
+            # chen dang Track Changes (Insert) cua tac gia KCS
+            $ins = New-W 'ins' ([string]$ID); $ID++
+            [void]$ins.SetAttribute('author', $WNS, $TacGia); [void]$ins.SetAttribute('date', $WNS, $NGAY)
+            [void]$ins.AppendChild($moi); [void]$cuoi.ParentNode.InsertAfter($ins, $cuoi); $diemCuoi = $ins
+          }
           $tu = $ket + 1 + ([string]$m.them).Length
+        }
+        if ($m.ly_do) {
+          # ghi chu Word: commentRangeStart truoc doan, commentRangeEnd + commentReference sau doan
+          $cid = [string](Add-Comment ([string]$m.ly_do))
+          [void]$giua[0].ParentNode.InsertBefore((New-W 'commentRangeStart' $cid), $giua[0])
+          $end = New-W 'commentRangeEnd' $cid
+          [void]$diemCuoi.ParentNode.InsertAfter($end, $diemCuoi)
+          $ref = $xml.CreateElement('w', 'r', $WNS); [void]$ref.AppendChild((New-W 'commentReference' $cid))
+          [void]$end.ParentNode.InsertAfter($ref, $end)
         }
         $dem++
         if (-not $tatca) { $xong = $true; break }
@@ -131,11 +187,52 @@ try {
     if ($gap -eq 0 -or (-not $tatca -and $gap -lt $can)) { $khong += $tim }
   }
 
-  $entry.Delete()
-  $ne = $zip.CreateEntry('word/document.xml')
-  $sw = New-Object IO.StreamWriter($ne.Open(), (New-Object Text.UTF8Encoding($false)))
-  $xml.Save($sw); $sw.Close()
+  Write-Part 'word/document.xml' $xml
+  if ($soGhiChu -gt 0) {
+    Write-Part 'word/comments.xml' $cm
+    # quan he document -> comments va kieu noi dung (neu file goc chua co ghi chu)
+    $rels = Read-Part 'word/_rels/document.xml.rels'; $RNS = $rels.DocumentElement.NamespaceURI
+    $coRel = $false; $ids = @()
+    foreach ($rl in $rels.DocumentElement.ChildNodes) {
+      if ($rl.NodeType -ne 'Element') { continue }
+      $ids += $rl.GetAttribute('Id'); if ($rl.GetAttribute('Type') -like '*/comments') { $coRel = $true }
+    }
+    if (-not $coRel) {
+      $n = 1; while ($ids -contains "rIdKCS$n") { $n++ }
+      $rl = $rels.CreateElement('Relationship', $RNS); $rl.SetAttribute('Id', "rIdKCS$n")
+      $rl.SetAttribute('Type', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments')
+      $rl.SetAttribute('Target', 'comments.xml'); [void]$rels.DocumentElement.AppendChild($rl)
+      Write-Part 'word/_rels/document.xml.rels' $rels
+    }
+    $ct = Read-Part '[Content_Types].xml'; $CNS = $ct.DocumentElement.NamespaceURI; $coCt = $false
+    foreach ($o in $ct.DocumentElement.ChildNodes) { if ($o.NodeType -eq 'Element' -and $o.GetAttribute('PartName') -eq '/word/comments.xml') { $coCt = $true } }
+    if (-not $coCt) {
+      $o = $ct.CreateElement('Override', $CNS); $o.SetAttribute('PartName', '/word/comments.xml')
+      $o.SetAttribute('ContentType', 'application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml')
+      [void]$ct.DocumentElement.AppendChild($o); Write-Part '[Content_Types].xml' $ct
+    }
+  }
+  if (-not $KhongTheoDoi) {
+    # bat Track Changes: w:trackRevisions dat dung thu tu trong w:settings (sau revisionView, truoc doNotTrackMoves...)
+    $st = Read-Part 'word/settings.xml'
+    if ($st) {
+      $sns = New-Object Xml.XmlNamespaceManager($st.NameTable); $sns.AddNamespace('w', $WNS)
+      if (-not $st.SelectSingleNode('/w:settings/w:trackRevisions', $sns)) {
+        $TRUOC = @('writeProtection','view','zoom','removePersonalInformation','removeDateAndTime','doNotDisplayPageBoundaries',
+          'displayBackgroundShape','printPostScriptOverText','printFractionalCharacterWidth','printFormsData','embedTrueTypeFonts',
+          'embedSystemFonts','saveSubsetFonts','saveFormsData','mirrorMargins','alignBordersAndEdges','bordersDoNotSurroundHeader',
+          'bordersDoNotSurroundFooter','gutterAtTop','hideSpellingErrors','hideGrammaticalErrors','activeWritingStyle','proofState',
+          'formsDesign','attachedTemplate','linkStyles','stylePaneFormatFilter','stylePaneSortMethod','documentType','mailMerge','revisionView')
+        $tr = $st.CreateElement('w', 'trackRevisions', $WNS); $sau = $null
+        foreach ($c in $st.DocumentElement.ChildNodes) {
+          if ($c.NodeType -eq 'Element' -and -not ($c.NamespaceURI -eq $WNS -and $TRUOC -contains $c.LocalName)) { $sau = $c; break }
+        }
+        if ($sau) { [void]$st.DocumentElement.InsertBefore($tr, $sau) } else { [void]$st.DocumentElement.AppendChild($tr) }
+        Write-Part 'word/settings.xml' $st
+      }
+    }
+  }
 } finally { $zip.Dispose() }
 
-"Da danh dau: $dem vi tri / $($marks.Count) muc"
+"Da danh dau: $dem vi tri / $($marks.Count) muc; ghi chu (comment): $soGhiChu; Track Changes: $(if ($KhongTheoDoi) { 'tat' } else { 'bat' })"
 if ($khong.Count) { "KHONG THAY ($($khong.Count)):"; $khong | ForEach-Object { "  - $_" } }
