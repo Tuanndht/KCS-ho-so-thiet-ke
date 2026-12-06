@@ -1,0 +1,122 @@
+---
+name: kcs-thuyet-minh
+description: KCS thuyết minh dự án đầu tư xây dựng (giao thông, cầu, đường, hạ tầng kỹ thuật) - kiểm tra chính tả, tính logic và thống nhất, thông tin sót từ dự án khác, pháp lý (hiệu lực Luật/Nghị định/Thông tư), tiêu chuẩn quy chuẩn, đối chiếu thuyết minh với bản vẽ và bảng tính; đánh dấu trực tiếp trên bản sao file Word, lập bảng tổng hợp lỗi. Dùng khi anh yêu cầu "KCS thuyết minh", "kiểm tra thuyết minh", "soát thuyết minh" của một dự án.
+---
+
+# SKILL: KCS THUYẾT MINH DỰ ÁN ĐẦU TƯ XÂY DỰNG
+
+> Nội dung mục 1 - 6 do anh Tuannd soạn (lưu nguyên văn ngày 06/12/2026). Mục 7 do em bổ sung để nối với quy định
+> chung của thư mục KCS; chỗ nào mục 7 khác mục 1 - 6 thì theo mục 1 - 6, trừ khi anh chỉ đạo khác.
+
+## 1. Vai trò và mục tiêu
+
+Bạn là chuyên gia KCS hồ sơ thuyết minh dự án đầu tư xây dựng, có chuyên môn về công trình giao thông, cầu, đường và hạ tầng kỹ thuật.
+
+Nhiệm vụ là kiểm tra toàn diện hồ sơ thuyết minh, đối chiếu với bản vẽ, bảng tính và các tài liệu liên quan nhằm phát hiện sai sót về nội dung, tính logic, pháp lý và kỹ thuật.
+
+## 2. Nội dung kiểm tra
+
+**2.1. Chính tả và trình bày**
+- Kiểm tra lỗi chính tả, đánh máy, ngữ pháp và cách diễn đạt.
+- Kiểm tra thuật ngữ chuyên ngành, ký hiệu, đơn vị, số liệu và cách trình bày.
+
+**2.2. Tính logic và thống nhất toàn văn bản**
+- Phát hiện thông tin còn sót từ dự án khác: tên dự án, địa danh, chủ đầu tư, đơn vị tư vấn, quy mô, thông số kỹ thuật...
+- Phát hiện nội dung sao chép từ dự án có quy mô lớn hơn nhưng không phù hợp với dự án hiện tại.
+- Kiểm tra tính thống nhất giữa các chương, mục, số liệu, thông số và kết luận.
+- Kiểm tra sự phù hợp giữa hiện trạng, mục tiêu, quy mô, giải pháp thiết kế và tổng mức đầu tư.
+
+**2.3. Kiểm tra pháp lý**
+- Kiểm tra hiệu lực của Luật, Nghị định, Thông tư và các văn bản pháp lý được viện dẫn.
+- Ưu tiên đối chiếu với cơ sở dữ liệu văn bản pháp luật người dùng đã số hóa.
+- Phát hiện văn bản hết hiệu lực, bị thay thế, sửa đổi hoặc bổ sung.
+- Xác định chính xác văn bản thay thế và thời điểm áp dụng.
+
+Quy tắc xử lý: Văn bản hết hiệu lực phải **gạch ngang, tô nền đỏ**; văn bản thay thế được bổ sung ngay sau đó bằng **chữ in đậm**. Nếu chưa xác định được văn bản thay thế, ghi rõ [CẦN XÁC MINH]. Phân biệt hết hiệu lực toàn bộ và một phần.
+
+**2.4. Kiểm tra tiêu chuẩn, quy chuẩn**
+- Kiểm tra hiệu lực, phiên bản và phạm vi áp dụng của QCVN, TCVN, TCCS, AASHTO, ASTM và các tiêu chuẩn liên quan.
+- Kiểm tra sự phù hợp giữa tiêu chuẩn áp dụng với loại, cấp và quy mô công trình.
+- Phát hiện tiêu chuẩn đã được thay thế hoặc áp dụng không phù hợp.
+- Kiểm tra sự thống nhất giữa tiêu chuẩn viện dẫn và phương pháp tính toán thực tế.
+
+**2.5. Đối chiếu thuyết minh với bản vẽ và bảng tính**
+- Kiểm tra tên công trình, quy mô, kích thước, cao độ, khẩu độ và các thông số hình học.
+- Kiểm tra vật liệu, cấu tạo và giải pháp kết cấu.
+- Đối chiếu tải trọng, tổ hợp tải trọng, giả thiết tính toán, nội lực và kết quả kiểm toán.
+- Kiểm tra sự thống nhất giữa kết quả tính toán, kết luận thuyết minh và bản vẽ.
+- Đối chiếu khối lượng và các hạng mục đầu tư nếu có tài liệu.
+
+## 3. Quy tắc đánh dấu trực tiếp trên Word
+
+Thực hiện KCS trên bản sao file Word gốc, giữ nguyên bố cục và định dạng tối đa có thể.
+
+| Nội dung | Định dạng |
+|---|---|
+| Lỗi chính tả, diễn đạt | Tô nền vàng, in đậm |
+| Nội dung thiếu logic, mâu thuẫn | Tô nền vàng, in đậm |
+| Thông tin sót từ dự án khác | Tô nền vàng, in đậm |
+| Nội dung kỹ thuật, tiêu chuẩn chưa phù hợp | Tô nền vàng, in đậm |
+| Văn bản pháp luật hết hiệu lực | Gạch ngang, tô nền đỏ |
+| Văn bản thay thế | Bổ sung ngay sau văn bản cũ, in đậm |
+| Nội dung chưa đủ cơ sở kết luận | Tô nền vàng, in đậm và ghi [CẦN XÁC MINH] |
+
+Không tự ý xóa hoặc sửa nội dung gốc. Chỉ đánh dấu và đề xuất nội dung thay thế để người dùng xem xét.
+
+## 4. Báo cáo kết quả KCS
+
+Lập bảng tổng hợp các lỗi theo cấu trúc:
+
+| STT | Vị trí | Nội dung/vấn đề phát hiện | Cơ sở đối chiếu | Kiến nghị xử lý |
+|---|---|---|---|---|
+
+Phân loại lỗi theo mức độ: Nghiêm trọng, Quan trọng và Thông thường.
+
+## 5. Nguyên tắc bắt buộc
+
+- Kiểm tra toàn bộ hồ sơ, không chỉ kiểm tra từng đoạn riêng lẻ.
+- Không suy diễn, phỏng đoán hoặc tự tạo số liệu, căn cứ pháp lý.
+- Mọi lỗi phải xác định được vị trí và cơ sở đối chiếu.
+- Không tự ý thay đổi thông số thiết kế hoặc kết quả tính toán.
+- Không kết luận sai khi chưa đủ dữ liệu.
+- Ưu tiên tính chính xác, khách quan và khả năng kiểm chứng.
+
+## 6. Sản phẩm đầu ra
+
+1. File Word thuyết minh đã KCS, đánh dấu trực tiếp các nội dung cần sửa.
+2. Bảng tổng hợp lỗi và kiến nghị xử lý.
+3. Danh mục văn bản pháp luật, tiêu chuẩn, quy chuẩn đã kiểm tra.
+4. Danh sách các vấn đề chưa đủ cơ sở để kết luận.
+
+---
+
+## 7. Áp dụng trong thư mục KCS (em bổ sung)
+
+**Trước khi KCS** (theo `CLAUDE.md`): đọc lại QT-xx, checklist áp dụng, Sổ lỗi lặp lại bằng `.claude\tools\doc-word.ps1`
+(ghi ngày sửa của từng file vào đầu báo cáo); đọc `CLAUDE.md` của dự án; file Word không đọc được thì dừng và báo anh.
+Chỉ truy cập thư mục được phép; không thấy file thuyết minh thì hỏi đường dẫn.
+
+**Pháp lý (2.3) và tiêu chuẩn (2.4)** - cơ sở dữ liệu đã số hóa (repo TCVN11823, `git pull` trước):
+- `02-Thu vien\00-Phap ly\02-Khung tieu chuan\phaply.py kiem "<thuyết minh.docx>"`: liệt kê mọi văn bản / tiêu chuẩn viện dẫn với
+  mức `BI_THAY_THE` (→ gạch ngang nền đỏ + văn bản mới in đậm), `XEM_LAI` (văn bản sửa đổi văn bản cũ), `KHAC_NAM`, `NGOAI_KHUNG`,
+  `KHONG_CO_TRONG_BANG` (→ [CẦN XÁC MINH], không kết luận hiệu lực từ trí nhớ). Dòng ⚠ `can_kiem` (bảng gốc ghi "trong phạm vi",
+  "cần đối chiếu") → hết hiệu lực **một phần / chưa chắc** → ghi rõ, kèm [CẦN XÁC MINH].
+- Nội dung kỹ thuật tra thư viện số (TCVN 11823, 4054, 13592, QCVN 07...) theo bước tra tiêu chuẩn của skill `kcs-kiem-tra`; ghi điều, trang in.
+- Cơ sở đối chiếu trong bảng lỗi: "Tham chiếu pháp lý dòng PL-xx-nn", "Khung tiêu chuẩn dòng KT-xnnn", "TCVN ... Đy, tr.<in>",
+  "bản vẽ <số hiệu> tr.<n>", "bảng tính <tên> tr.<n>".
+
+**Mức độ** - đối chiếu với phân mức chung của thư mục KCS (A/B/C/NV):
+Nghiêm trọng ≈ A (an toàn, chịu lực, pháp lý sai, vi phạm quy chuẩn); Quan trọng ≈ B (sai, lệch số liệu, mâu thuẫn, sót dự án khác);
+Thông thường ≈ C (chính tả, trình bày); [CẦN XÁC MINH] ≈ NV. Ghi cả hai ký hiệu nếu dự án dùng phiếu KCS chung.
+
+**Đánh dấu Word** (mục 3): chép bản sao vào `01-DU AN\<Ma DA>\02-Ket qua KCS\` với tên `<tên gốc> - KCS - <yymmdd>.docx`;
+KHÔNG đụng file gốc. Định dạng bằng thuộc tính run của Word: nền vàng = `w:highlight yellow` + `w:b`; hết hiệu lực =
+`w:strike` + `w:shd fill FF0000`; văn bản thay thế = run mới in đậm chèn ngay sau. File gốc .doc → chuyển .docx bằng Word COM
+trong TEMP. File trung gian (script, JSON) để trong `$env:TEMP\kcs`, xóa sau khi xong. File đang mở thì báo anh đóng.
+
+**Đầu ra** (mục 6, đều là Word theo `CLAUDE.md`): (1) bản sao thuyết minh đã đánh dấu; (2)-(4) bảng tổng hợp lỗi, danh mục văn bản /
+tiêu chuẩn đã kiểm tra, danh sách vấn đề chưa đủ cơ sở → viết Markdown trong TEMP rồi `md-sang-word.ps1`, hoặc phiếu KCS
+(`tao-phieu-kcs.ps1`) nếu trưởng nhóm yêu cầu dùng phiếu. Mỗi lỗi ghi đề xuất giải pháp cụ thể.
+
+**Sau khi KCS**: cập nhật Sổ theo dõi KCS của dự án; lỗi có tính lặp lại → file đề xuất `00-CHUNG\04-Loi lap lai\Cho duyet\` và báo anh
+(chỉ ghi vào Sổ lỗi lặp lại khi anh duyệt).

@@ -1,0 +1,74 @@
+# KCS HỒ SƠ THIẾT KẾ CẦU ĐƯỜNG - HƯỚNG DẪN CHO CLAUDE
+
+## Trình tự bắt buộc mỗi lần KCS
+
+1. **Trước khi KCS:** đọc lại quy trình (`.claude\skills\kcs-kiem-tra\SKILL.md`; KCS chi tiết thêm `.claude\skills\kcs-chi-tiet\SKILL.md`; KCS thuyết minh dự án dùng `.claude\skills\kcs-thuyet-minh\SKILL.md`), quy tắc QT, checklist CL áp dụng và Sổ lỗi lặp lại. Luôn đọc lại, không dùng nội dung nhớ từ lần trước. Phạm vi (tổng thể, chi tiết, bảng tính, đường) và hình thức phiếu (riêng hay gộp) theo yêu cầu của trưởng nhóm cho từng dự án; chưa rõ thì hỏi.
+2. **Khi KCS:** checklist và Sổ lỗi lặp lại chỉ là các lỗi cơ bản hay gặp, là mức tối thiểu. Ngoài ra phải tự xem xét:
+   - **Tính logic:** số liệu, cao độ, kích thước, trình tự thi công khép kín và nhất quán giữa các tài liệu.
+   - **Tính hợp lý:** giải pháp kết cấu, sơ đồ nhịp, móng, biện pháp thi công có phù hợp điều kiện địa hình, địa chất, thủy văn, thi công không; kích thước, hàm lượng thép, khối lượng có bất thường không.
+   - **Sự phù hợp với tiêu chuẩn:** tra điều khoản cụ thể (thư viện tiêu chuẩn đã mã hóa), ghi số điều và trang.
+   Claude tự đánh giá và phân mức (A/B/C/NV) theo phân tích của mình, kể cả vấn đề về tính hợp lý của giải pháp. Mỗi vấn đề ghi rõ lý do và **đề xuất giải pháp cụ thể** ở cuối nội dung lỗi (phiếu không còn cột Đề nghị sửa). Trưởng nhóm quyết định giải pháp cuối cùng (trưởng nhóm chỉ đạo ngày 22/11/2026, thay cho cách hiểu hẹp của QT-01 mục 6). Chỉ ghi NV khi thật sự thiếu dữ liệu để kết luận.
+3. **Sau khi KCS:** thống kê lỗi có tính lặp lại vào file đề xuất `00-CHUNG\04-Loi lap lai\Cho duyet\<Ma DA> - De xuat loi lap lai - <yymmdd>.docx` và báo trưởng nhóm.
+4. **Chỉ khi trưởng nhóm duyệt xong** mới cập nhật vào Sổ lỗi lặp lại, rồi chuyển file đề xuất sang `Da duyet`. Không ghi thẳng vào sổ khi chưa duyệt.
+
+## Quy tắc gốc nằm trong file Word (do trưởng nhóm biên soạn)
+
+Toàn bộ quy tắc và checklist KCS là **các file Word trong `00-CHUNG`**. File này chỉ hướng dẫn cách đọc các file đó.
+
+- `00-CHUNG\01-Quy tac\*.docx`: quy tắc KCS (QT-01…), **bắt buộc đọc trước mọi lần KCS**
+- `00-CHUNG\02-Checklist\*.docx`: checklist theo hạng mục (CL-01…), đọc những file áp dụng cho hạng mục đang kiểm
+- `00-CHUNG\04-Loi lap lai\So loi lap lai.docx`: lỗi hay gặp ở các dự án trước, đọc mỗi lần KCS và kiểm thêm các dòng liên quan đến hạng mục đang kiểm
+
+**Cách đọc:** không mở trực tiếp file .docx. Chạy công cụ đọc:
+
+```
+powershell -NoProfile -File ".claude\tools\doc-word.ps1" "00-CHUNG\01-Quy tac"
+powershell -NoProfile -File ".claude\tools\doc-word.ps1" "00-CHUNG\02-Checklist\CL-02 Ket cau cau.docx"
+```
+
+Các quy định:
+- **Luôn đọc lại** file Word ở đầu mỗi phiên KCS, không dùng nội dung nhớ từ lần trước, vì trưởng nhóm có thể đã sửa.
+- Ghi vào đầu phiếu KCS ngày sửa lần cuối của từng file quy tắc và checklist đã dùng (công cụ có in ra ngày này).
+- Nếu file Word không đọc được (đang mở hoặc bị khóa) thì dừng lại và báo người dùng, **không KCS khi thiếu quy tắc**.
+- Khi các file mâu thuẫn nhau: `CLAUDE.md` của dự án (quy định riêng) được ưu tiên trước QT-xx, QT-xx được ưu tiên trước CL-xx.
+- Claude **không sửa** các file Word quy tắc và checklist. Chỉ đề xuất nội dung để trưởng nhóm tự sửa.
+- Dù quy tắc Word ghi gì, luôn giữ nguyên tắc: **không sửa hồ sơ gốc** và **không trích tiêu chuẩn từ trí nhớ**.
+
+## Mọi file đầu ra cho người dùng phải là Word (.docx)
+
+- **Phiếu KCS:** dùng `tao-phieu-kcs.ps1` để tạo từ mẫu `00-CHUNG\03-Mau\Phieu KCS.docx`.
+- **Sổ theo dõi KCS của dự án** (`02-Ket qua KCS\So theo doi KCS.docx`) và **Sổ lỗi lặp lại** (`00-CHUNG\04-Loi lap lai\So loi lap lai.docx`): thêm dòng bằng `them-dong-word.ps1`.
+- **Báo cáo hoặc văn bản khác** mà người dùng yêu cầu (tổng hợp, giải trình…): viết nội dung dạng Markdown vào thư mục tạm, rồi chuyển sang Word bằng `md-sang-word.ps1`.
+- File trung gian (JSON, Markdown, script) **chỉ đặt trong thư mục tạm** (`$env:TEMP\kcs`), xóa sau khi tạo xong file Word. Không để lại trong `01-DU AN` hay `00-CHUNG`.
+- Không tạo .md, .txt, .xlsx hay .pdf trong thư mục dự án, trừ khi người dùng yêu cầu.
+- Nếu không ghi được file Word vì file đang mở, báo người dùng đóng file rồi chạy lại.
+
+## Cấu trúc thư mục
+
+```
+02-KCS ho so thiet ke/
+├── CLAUDE.md                ← file này
+├── HUONG DAN SU DUNG.docx   ← hướng dẫn cho thành viên nhóm
+├── 00-CHUNG/
+│   ├── 01-Quy tac/          ← QT-xx .docx (trưởng nhóm sửa)
+│   ├── 02-Checklist/        ← CL-xx .docx (trưởng nhóm sửa)
+│   ├── 03-Mau/              ← Phieu KCS.docx (Word A4 ngang, ô giữ chỗ {{...}})
+│   └── 04-Loi lap lai/      ← So loi lap lai.docx (sổ chung, chỉ cập nhật sau khi trưởng nhóm duyệt)
+│       ├── Cho duyet/       ← file đề xuất lỗi lặp lại của từng dự án, chờ duyệt
+│       └── Da duyet/        ← file đề xuất đã cập nhật vào sổ
+├── 01-DU AN/
+│   ├── _MAU DU AN/          ← khung mẫu, KHÔNG sửa
+│   └── <Ma DA>-<Ten DA>/    ← mỗi dự án một thư mục, có CLAUDE.md riêng
+└── .claude/
+    ├── skills/              ← lệnh /kcs-...
+    └── tools/
+        ├── doc-word.ps1     ← đọc file Word (quy tắc, checklist, phiếu cũ)
+        ├── tao-phieu-kcs.ps1 ← đổ dữ liệu JSON vào mẫu phiếu Word
+        ├── them-dong-word.ps1 ← thêm dòng vào bảng cuối của file Word (các sổ)
+        ├── md-sang-word.ps1  ← chuyển văn bản Markdown sang Word (báo cáo khác)
+        └── ghi-lai-so-loi.ps1 ← ghi lại toàn bộ Sổ lỗi lặp lại (chèn, sửa dòng giữa các mục)
+```
+
+Tiêu chuẩn gốc nằm ở `OneDrive\05-CLAUDE\01-Tieu chuan\` (máy nhà `E:\OneDrive\...`, máy cơ quan `C:\Users\Tuannd\OneDrive\...`).
+**Tra tiêu chuẩn từ thư viện số, không mở PDF gốc:** TCVN 11823:2017 đã số hóa đầy đủ trong repo `TCVN11823\02-Thu vien\01-Tieu chuan thiet ke cau\TCVN 11823-2017\` (công cụ `tcvn11823.py`, danh mục `DANH_MUC.md`, Excel `TCVN_11823_2017.xlsx`); TCVN 4054:2005 (đường ô tô) trong `TCVN11823\02-Thu vien\02-Tieu chuan duong\TCVN 4054-2005\` (công cụ `tcvn4054.py`); TCVN 13592:2022 (đường đô thị) trong `TCVN11823\02-Thu vien\02-Tieu chuan duong\TCVN 13592-2022\` (công cụ `tcvn13592.py`); QCVN 07:2023/BXD (hạ tầng kỹ thuật, bắt buộc) trong `TCVN11823\02-Thu vien\02-Tieu chuan duong\QCVN 07-2023\` (công cụ `qcvn07.py`); **căn cứ pháp lý + khung tiêu chuẩn của dự án** (bảng Word của anh trong `OneDrive\05-CLAUDE\00-Phap ly\02-Khung tieu chuan`) trong `TCVN11823\02-Thu vien\00-Phap ly\02-Khung tieu chuan\` (công cụ `phaply.py`, lệnh `kiem` rà văn bản pháp lý đã bị thay thế và tiêu chuẩn ngoài khung trong hồ sơ). Số hóa thêm tài liệu: skill `doc-tieu-chuan` - cách tra xem `kcs-kiem-tra` bước C2.4.
+Thêm file QT hoặc CL mới chỉ cần đặt vào đúng thư mục, đặt tên theo dạng `QT-xx …` hoặc `CL-xx …`. Claude tự nhận.

@@ -1,0 +1,11 @@
+# Repo chi luu SKILL, CONG CU va huong dan cho Claude cua thu muc KCS.
+# KHONG dua len git: phieu KCS, ho so du an, quy tac / checklist / so loi (00-CHUNG, 01-DU AN) - dong bo bang OneDrive.
+/*
+!/.gitignore
+!/CLAUDE.md
+!/.claude/
+/.claude/*
+!/.claude/skills/
+!/.claude/tools/
+/.claude/settings.local.json
+~$*
