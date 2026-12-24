@@ -26,6 +26,7 @@ Trình tự chung, mẫu phiếu, cách viết, đặt tên file, sổ theo dõi
 - **Tự tính toán độc lập** từ kích thước và số liệu trên bản vẽ; không mặc định bảng thống kê hoặc bảng khối lượng là đúng.
 - **Không tự suy đoán** số liệu không đọc được (chữ chồng, mờ, thiếu kích thước): ghi mức NV để người thiết kế xác minh.
 - Chỉ kết luận dựa trên số liệu thực tế đọc được; không sửa bản vẽ.
+- Rà mọi tiêu chuẩn ghi trên bản vẽ theo khung dự án (`phaply.py kiem --text`, bảng xử lý trong `kcs-kiem-tra`).
 - Căn cứ tiêu chuẩn tra trong thư viện mã hóa (theo `kcs-kiem-tra`), ghi số điều, trang.
 
 ## Bước 2 - Xuất phiếu (theo `kcs-kiem-tra` mục B và C3, có các điểm riêng sau)

@@ -23,7 +23,7 @@ Có phần đường mà `CLAUDE.md` dự án chưa khai báo tiêu chuẩn đư
 - PDF chữ dạng nét: xuất ảnh từng trang (PyMuPDF, `python -I`, zoom 1.7), cắt phóng to vùng cần đọc (zoom 3-4). PDF có text: trích text từng trang.
 - Ghi chú sửa bằng tay có sẵn trên bản vẽ (đám mây, hộp chữ): lỗi trùng vẫn ghi để theo dõi; nêu trong `CHUA_KIEM`.
 - Ghi chú chung, ghi chú bản vẽ: chạy `phaply.py kiem --text "<ghi chú>"` (thư viện Căn cứ pháp lý + Khung tiêu chuẩn) để rà
-  tiêu chuẩn khác năm / ngoài khung dự án.
+  mọi tiêu chuẩn theo khung dự án; xử lý kết quả theo bảng "Rà tiêu chuẩn theo khung" của `kcs-kiem-tra`.
 
 ## 3. Điểm cần soát (kinh nghiệm đã gặp)
 - **Logic chung:** chuỗi cao độ (mặt cầu - lớp phủ - bản - dầm - gối = đỉnh đá kê); đáy dầm so với MNTK; mũi cọc = đáy bệ - L cọc;

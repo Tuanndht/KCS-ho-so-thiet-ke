@@ -29,6 +29,7 @@ Trình tự chung, nguyên tắc, tra tiêu chuẩn, phân mức, phiếu KCS, s
   ≤ 40 % mỗi hàng - TCVN 11823-5 Đ11.4.3); Ec, Eci theo TCVN 11823-5 Đ4.2.4; khs co ngót = 2.00 - 0.014H, khc từ biến = 1.56 - 0.008H;
   fr (0.63√f'c, 0.52√f'c chỉ cho Đ8.3.4.3); tọa độ mặt cắt kiểm tra khớp số liệu; cốt thép, cáp, vật liệu nhập trong bảng tính
   so với bản vẽ; bảng tính khe, gối (công thức, cấu tạo, chuyển vị thống nhất); thiếu bảng tính phần dưới, bản mặt cầu, lan can.
+- Rà mọi tiêu chuẩn bảng tính viện dẫn theo khung dự án (`phaply.py kiem --text`, bảng xử lý trong `kcs-kiem-tra`).
 - Mọi trị số tiêu chuẩn dẫn trong bảng tính phải tra lại bằng thư viện số (không trích từ trí nhớ); mục ⚠ verified=0 kiểm thêm.
 
 ## 4. Phiếu

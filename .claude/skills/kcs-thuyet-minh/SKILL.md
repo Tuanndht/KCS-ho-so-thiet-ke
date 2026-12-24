@@ -112,10 +112,11 @@ Chỉ truy cập thư mục được phép; không thấy file thuyết minh th�
 
 **Pháp lý (2.3) và tiêu chuẩn (2.4)** - cơ sở dữ liệu đã số hóa (repo TCVN11823, `git pull` trước):
 - `02-Thu vien\00-Phap ly\02-Khung tieu chuan\phaply.py kiem "<thuyết minh.docx>"`: liệt kê mọi văn bản / tiêu chuẩn viện dẫn với
-  mức `BI_THAY_THE` (→ gạch ngang nền đỏ + văn bản mới in đậm; trường `them` trong marks.json = **đúng chuỗi "→ nguyên văn"**
+  mức `BI_THAY_THE` của văn bản pháp lý (→ gạch ngang nền đỏ + văn bản mới in đậm; trường `them` trong marks.json = **đúng chuỗi "→ nguyên văn"**
   công cụ in ra, không viết lại; cũng dùng chuỗi đó trong ghi chú và bảng tổng hợp lỗi), `XEM_LAI` (văn bản sửa đổi văn bản cũ), `KHAC_NAM`, `NGOAI_KHUNG`,
   `KHONG_CO_TRONG_BANG` (→ [CẦN XÁC MINH], không kết luận hiệu lực từ trí nhớ). Dòng ⚠ `can_kiem` (bảng gốc ghi "trong phạm vi",
   "cần đối chiếu") → hết hiệu lực **một phần / chưa chắc** → ghi rõ, kèm [CẦN XÁC MINH].
+- Tiêu chuẩn: xử lý `BI_THAY_THE`, `NGHI_VAN`, `KHAC_NAM`, `NGOAI_KHUNG` theo bảng "Rà tiêu chuẩn theo khung" của `kcs-kiem-tra`.
 - Nội dung kỹ thuật tra thư viện số (TCVN 11823, 4054, 13592, QCVN 07...) theo bước tra tiêu chuẩn của skill `kcs-kiem-tra`; ghi điều, trang in.
 - Cơ sở đối chiếu trong bảng lỗi: "Tham chiếu pháp lý dòng PL-xx-nn", "Khung tiêu chuẩn dòng KT-xnnn", "TCVN ... Đy, tr.<in>",
   "bản vẽ <số hiệu> tr.<n>", "bảng tính <tên> tr.<n>".

@@ -33,6 +33,11 @@ BO_SUNG = ["TCVN 9437:2012", "TCVN 9398:2012", "TCVN 8478:2010", "TCVN 12882:202
 # Tiêu chuẩn nhiều phần: trang VSQI chỉ có mã từng phần
 PHAN = {"TCVN 11823:2017": [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14]}
 
+# Dòng khung ghi gộp một dải, khung.json chỉ có hai mã đầu và cuối: mã đầu -> các mã ở giữa
+DAI = {"TCVN 3105:1993": [f"TCVN {i}:1993" for i in range(3106, 3120)],
+       "TCVN 7493:2005": [f"TCVN {i}:2005" for i in range(7494, 7504)],
+       "TCVN 8818-1:2011": [f"TCVN 8818-{i}:2011" for i in range(2, 5)]}
+
 
 def danh_sach():
     ma = {}
@@ -52,6 +57,9 @@ def danh_sach():
             n = ma.pop(m); so, nam = m.split(":")
             for p in ps:
                 ma.setdefault(f"{so}-{p}:{nam}", n)
+    for m, ds in DAI.items():
+        for x in ds if m in ma else []:
+            ma.setdefault(x, ma[m])
     for m in [x for x in ma if "÷" in x]:                   # "TCVN 8817-1÷15:2011" -> từng phần
         g = re.fullmatch(r"(.+)-\(?(\d+)÷(\d+)\)?:(\d{4})", m)
         if g:

@@ -17,5 +17,6 @@ description: Đối chiếu chéo số liệu giữa thuyết minh, bản vẽ, 
    - Khớp: ✓
    - Lệch: ghi `Lệch - <mức>`, đồng thời thêm một dòng vào mảng `loi` theo mức độ quy định trong QT/CL
    - Không tìm thấy: ghi "—"
+   Danh mục tiêu chuẩn của các tài liệu cũng phải thống nhất với nhau và với khung dự án (`phaply.py kiem`, bảng xử lý trong `kcs-kiem-tra`).
 5. Xuất phiếu Word theo Bước 3 của skill `kcs-kiem-tra`, với `HANG_MUC` = "Đối chiếu chéo" và `HANG_MUC_MA` = `DC`.
 6. Báo cáo ngắn trong chat: số thông số đã đối chiếu, số chỗ lệch và các chỗ lệch quan trọng.
