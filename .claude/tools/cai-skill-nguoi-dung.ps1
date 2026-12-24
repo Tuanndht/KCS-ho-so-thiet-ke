@@ -8,7 +8,7 @@ $dich = Join-Path $env:USERPROFILE '.claude\skills'
 $dau = '<!-- ban-tro-tu-dong -->'
 $boQua = @('doc-tieu-chuan')   # da co ban day du o cap nguoi dung
 $enc = New-Object Text.UTF8Encoding($false)
-foreach ($tm in '02-KCS ho so thiet ke', '04-Lap bang tinh') {
+foreach ($tm in '02-KCS ho so thiet ke', '04-Lap bang tinh', '06-Tro ly thiet ke') {
   $cs = Join-Path $goc $tm
   foreach ($d in Get-ChildItem (Join-Path $cs '.claude\skills') -Directory) {
     if ($boQua -contains $d.Name) { continue }
