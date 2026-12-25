@@ -35,7 +35,7 @@ Có phần đường mà `CLAUDE.md` dự án chưa khai báo tiêu chuẩn đư
 - *Đường:* đối chiếu phần tiếp giáp cầu (siêu cao, mở rộng có lấn lên cầu không; dốc ngang cuối cầu); yếu tố đường cong
   (K ≥ L1 + L2, T, P, K tính lại); chiều dài vuốt nối so với đoạn tuyến thực tế; tiêu chí thiết kế (cấp, tốc độ, tải trục, Eyc);
   số làn ghi so với vạch sơn; cọc tiêu, hộ lan; ĐBGT có theo điều kiện thực tế không.
-- Tra tiêu chuẩn đường: TCVN 4054:2005, TCVN 13592:2022, QCVN 07:2023/BXD (phần 4 đường đô thị, cầu, hầm); cầu: TCVN 11823:2017
+- Tra tiêu chuẩn đường: TCVN 4054:2005, TCVN 13592:2022, TCVN 10380:2014 (đường GTNT), QCVN 07:2023/BXD (phần 4 đường đô thị, cầu, hầm); cầu: TCVN 11823:2017
   (cách tra: `kcs-kiem-tra` mục C2.4).
 
 ## 4. Phiếu

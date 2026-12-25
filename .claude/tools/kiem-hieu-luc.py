@@ -29,7 +29,7 @@ class BiChan(Exception):
 # Tiêu chuẩn đang dùng hoặc đã số hóa nhưng không có trong khung (thêm mã mới vào đây)
 BO_SUNG = ["TCVN 9437:2012", "TCVN 9398:2012", "TCVN 8478:2010", "TCVN 12882:2020", "TCVN 13594-5:2023", "TCVN 5664:2009",
            "TCVN 13567-1:2022", "TCVN 13567-2:2022", "TCVN 13567-3:2022", "TCVN 9386-1:2025", "TCVN 5574:2018", "TCVN 2737:2023",
-           "TCVN 10304:2025", "TCVN 11815:2017", "QCVN 07-4:2023/BXD"]
+           "TCVN 10304:2025", "TCVN 10380:2014", "TCVN 11815:2017", "QCVN 07-4:2023/BXD"]
 # Tiêu chuẩn nhiều phần: trang VSQI chỉ có mã từng phần
 PHAN = {"TCVN 11823:2017": [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14]}
 
