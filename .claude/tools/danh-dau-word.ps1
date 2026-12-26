@@ -2,10 +2,12 @@
 # Cach dung:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File ".claude\tools\danh-dau-word.ps1" -In "<goc.docx>" -Out "<ban sao KCS.docx>" -Data "<marks.json>"
 # marks.json (UTF-8): mang cac muc
-#   { "tim": "<doan van ban can danh dau>", "kieu": "vang" | "het_hieu_luc",
-#     "them": "<chu chen ngay sau doan, in dam>" (tuy chon), "lan": 1 | "tat_ca" (mac dinh 1 = lan xuat hien dau) }
+#   { "tim": "<doan van ban can danh dau>", "kieu": "vang" | "het_hieu_luc" | "lap_lai",
+#     "them": "<chu chen them, in dam>" (tuy chon), "vi_tri": "sau" (mac dinh, cung dong) | "duoi" (dong moi ngay ben duoi), "lan": 1 | "tat_ca" (mac dinh 1 = lan xuat hien dau) }
 #   kieu "vang"         : to nen vang + in dam (loi chinh ta, logic, sot du an khac, ky thuat, [CAN XAC MINH])
 #   kieu "het_hieu_luc" : gach ngang + to nen do (van ban het hieu luc); "them" = van ban thay the (in dam)
+#   kieu "lap_lai"      : gach ngang + nen vang (van ban / tieu chuan bi liet ke lap lai); giu lan dau, gach cac lan sau bang "lan".
+#   "vi_tri": "duoi"    : moi dong cua "them" (cach nhau \n) thanh 1 doan moi ngay duoi doan goc, cung kieu doan (o bang: cung o).
 #   "them" voi kieu "vang" cung in dam + nen vang (vd " [CẦN XÁC MINH]").
 #   "ly_do": "<vi sao danh dau>" (BAT BUOC khi KCS thuyet minh, anh Tuannd chi dao 06/12/2026) -> ghi chu (comment)
 #            Word gan dung doan danh dau; xuong dong bang \n.
@@ -92,6 +94,9 @@ try {
       Set-Prop $rPr 'strike' @{}
       foreach ($h in @($rPr.SelectNodes('w:highlight', $ns))) { [void]$rPr.RemoveChild($h) }
       Set-Prop $rPr 'shd' @{ 'val' = 'clear'; 'color' = 'auto'; 'fill' = 'FF0000' }
+    } elseif ($kieu -eq 'lap_lai') {
+      Set-Prop $rPr 'strike' @{}
+      Set-Prop $rPr 'highlight' @{ 'val' = 'yellow' }
     } elseif ($kieu -eq 'vang') {
       Set-Prop $rPr 'highlight' @{ 'val' = 'yellow' }
     } # 'dam' : chi in dam
@@ -102,6 +107,52 @@ try {
     $sp = $xml.CreateAttribute('xml', 'space', $XNS); $sp.Value = 'preserve'   # tien to 'xml' bat buoc
     [void]$t.Attributes.Append($sp)
     [void]$r.AppendChild($t)
+  }
+  # Danh dau dau doan (paragraph mark) cua p la duoc chen (Track Changes)
+  function Set-InsMark($p) {
+    $pPr = $p.SelectSingleNode('w:pPr', $ns)
+    if (-not $pPr) { $pPr = New-W 'pPr'; [void]$p.PrependChild($pPr) }
+    $rp = $pPr.SelectSingleNode('w:rPr', $ns)
+    if (-not $rp) {
+      $rp = New-W 'rPr'; $truoc = $pPr.SelectSingleNode('w:sectPr | w:pPrChange', $ns)
+      if ($truoc) { [void]$pPr.InsertBefore($rp, $truoc) } else { [void]$pPr.AppendChild($rp) }
+    }
+    if ($rp.SelectSingleNode('w:ins', $ns)) { return }
+    $i = New-W 'ins' ([string]$script:ID); $script:ID++
+    [void]$i.SetAttribute('author', $WNS, $TacGia); [void]$i.SetAttribute('date', $WNS, $NGAY)
+    [void]$rp.PrependChild($i)
+  }
+  # Chen cac dong thanh doan moi ngay duoi doan p (sau cac doan KCS da chen truoc do cho p), dinh dang theo run mau
+  $doanMoi = New-Object System.Collections.ArrayList
+  function Add-Below($p, $mau, [string]$noiDung, [string]$kieu) {
+    $neo = $p
+    while ($true) {
+      $n = $neo.SelectSingleNode('following-sibling::*[1]', $ns)
+      if ($n -and $doanMoi.Contains($n)) { $neo = $n } else { break }
+    }
+    foreach ($dong in ($noiDung -split "`r?`n")) {
+      $q = New-W 'p'
+      $pPr = $p.SelectSingleNode('w:pPr', $ns)
+      if ($pPr) {
+        $c = $pPr.CloneNode($true)
+        foreach ($x in @($c.SelectNodes('w:sectPr | w:pPrChange | w:rPr/w:ins | w:rPr/w:del | w:rPr/w:rPrChange', $ns))) { [void]$x.ParentNode.RemoveChild($x) }
+        [void]$q.AppendChild($c)
+      }
+      $r = New-W 'r'; [void]$r.AppendChild((Get-RPr $mau).CloneNode($true)); $rPr = Get-RPr $r
+      foreach ($x in @($rPr.SelectNodes('w:strike | w:shd | w:highlight | w:rPrChange', $ns))) { [void]$rPr.RemoveChild($x) }
+      Format-Run $r $(if ($kieu -eq 'vang') { 'vang' } else { 'dam' })
+      Set-Text $r $dong
+      if ($KhongTheoDoi) { [void]$q.AppendChild($r) }
+      else {
+        $i = New-W 'ins' ([string]$script:ID); $script:ID++
+        [void]$i.SetAttribute('author', $WNS, $TacGia); [void]$i.SetAttribute('date', $WNS, $NGAY)
+        [void]$i.AppendChild($r); [void]$q.AppendChild($i)
+        # Reject phai tra lai dung ban goc: doan sau la w:p thi danh dau doan moi, khong (cuoi o bang) thi danh dau doan neo
+        $ke = $neo.SelectSingleNode('following-sibling::*[1]', $ns)
+        if ($ke -and $ke.LocalName -eq 'p') { Set-InsMark $q } else { Set-InsMark $neo }
+      }
+      [void]$neo.ParentNode.InsertAfter($q, $neo); [void]$doanMoi.Add($q); $neo = $q
+    }
   }
   # Cac run chua chu cua doan p (bo run trong w:del, bo doan long trong khung chu)
   function Get-Runs($p) {
@@ -154,7 +205,9 @@ try {
         if ($giua.Count -eq 0) { continue }
         foreach ($r in $giua) { Format-Run $r ([string]$m.kieu) }
         $diemCuoi = $giua[-1]          # phan tu cuoi cua vung danh dau (de gan ghi chu)
-        if ($m.them) {
+        if ($m.them -and [string]$m.vi_tri -eq 'duoi') {
+          Add-Below $p $giua[0] ([string]$m.them) ([string]$m.kieu)
+        } elseif ($m.them) {
           $cuoi = $giua[-1]; $moi = $cuoi.CloneNode($true)
           Set-Text $moi (' ' + [string]$m.them)
           $rPr = Get-RPr $moi

@@ -46,6 +46,23 @@ Văn bản không có trong bảng: không tự nêu văn bản thay thế từ 
 - Phát hiện tiêu chuẩn đã được thay thế hoặc áp dụng không phù hợp.
 - Kiểm tra sự thống nhất giữa tiêu chuẩn viện dẫn và phương pháp tính toán thực tế.
 
+**Văn bản lặp lại, tiêu chuẩn cũ (anh chỉ đạo 26/12/2026):**
+- **Lặp lại:** văn bản pháp lý, tiêu chuẩn liệt kê từ 2 lần trong danh mục (căn cứ pháp lý, tiêu chuẩn áp dụng) thì giữ lần đầu,
+  **gạch ngang** các lần sau, ghi chú nêu "lặp với mục / dòng nào". So theo số hiệu, mã đã chuẩn hóa (khác khoảng trắng, dấu gạch vẫn là một),
+  không so theo tên. Không tính là lặp: lời văn dẫn lại tiêu chuẩn ở chương khác; luật sửa đổi được nhắc trong dòng của luật gốc;
+  các phần khác nhau của một bộ (TCVN 11823-3, -5).
+- **Tiêu chuẩn cũ:** **gạch ngang** dòng cũ, thêm tiêu chuẩn hiện hành thành **dòng mới ngay bên dưới**, in đậm, để anh xử lý.
+  Văn bản pháp lý hết hiệu lực nằm trong danh mục làm cùng cách. Viện dẫn nằm giữa câu văn thì chèn ngay sau, cùng dòng.
+- **Chỉ gạch khi chắc là cũ:** `BI_THAY_THE`; hoặc `NGHI_VAN`, `KHAC_NAM`, `NGOAI_KHUNG` mà `kiem-hieu-luc.py` xác nhận đã hết hiệu lực.
+  Chưa xác nhận được thì tô vàng, ghi [CẦN XÁC MINH], không gạch.
+- **Trích đúng file mẫu** trong `05-CLAUDE\00-Phap ly\02-Khung tieu chuan`: căn cứ pháp lý theo `Tham chieu phap ly.docx`
+  (cột "Các luật, nghị định, văn bản đã nêu"), tiêu chuẩn theo `Khung tieu chuan cua du an.doc`. Chép y nguyên **tên và mã hiệu**
+  (lấy bằng `phaply.py thay-the "<số hiệu cũ>"` và `phaply.py ma "<mã cũ>"`), chỉ sắp thứ tự tên / mã theo cách trình bày của danh mục đang KCS.
+  Tiêu chuẩn thay thế không có trong khung: ghi theo VSQI kèm [CẦN XÁC MINH].
+- Tiêu chuẩn còn hiệu lực nhưng tên hoặc mã ghi khác file mẫu: tô vàng, thêm dòng đúng theo file mẫu ngay bên dưới.
+- Văn bản mới đã có sẵn trong danh mục, hoặc nhiều dòng cũ cùng thay bằng một văn bản: chỉ để văn bản mới xuất hiện một lần;
+  các dòng cũ còn lại chỉ gạch ngang, ghi chú "đã có ở dòng ...". File mẫu cũng có vài dòng ghi 2 lần, không chép lặp theo.
+
 **2.5. Đối chiếu thuyết minh với bản vẽ và bảng tính**
 - Kiểm tra tên công trình, quy mô, kích thước, cao độ, khẩu độ và các thông số hình học.
 - Kiểm tra vật liệu, cấu tạo và giải pháp kết cấu.
@@ -63,8 +80,9 @@ Thực hiện KCS trên bản sao file Word gốc, giữ nguyên bố cục và 
 | Nội dung thiếu logic, mâu thuẫn | Tô nền vàng, in đậm |
 | Thông tin sót từ dự án khác | Tô nền vàng, in đậm |
 | Nội dung kỹ thuật, tiêu chuẩn chưa phù hợp | Tô nền vàng, in đậm |
-| Văn bản pháp luật hết hiệu lực | Gạch ngang, tô nền đỏ |
-| Văn bản thay thế | Bổ sung ngay sau văn bản cũ, in đậm |
+| Văn bản pháp luật, tiêu chuẩn hết hiệu lực / đã bị thay thế | Gạch ngang, tô nền đỏ |
+| Văn bản, tiêu chuẩn bị lặp lại trong danh mục | Gạch ngang, tô nền vàng (giữ lần đầu) |
+| Văn bản, tiêu chuẩn thay thế | Trong danh mục: dòng mới ngay bên dưới, in đậm. Trong câu văn: ngay sau, cùng dòng, in đậm |
 | Nội dung chưa đủ cơ sở kết luận | Tô nền vàng, in đậm và ghi [CẦN XÁC MINH] |
 
 Không tự ý xóa hoặc sửa nội dung gốc. Chỉ đánh dấu và đề xuất nội dung thay thế để người dùng xem xét.
@@ -116,7 +134,8 @@ Chỉ truy cập thư mục được phép; không thấy file thuyết minh th�
   công cụ in ra, không viết lại; cũng dùng chuỗi đó trong ghi chú và bảng tổng hợp lỗi), `XEM_LAI` (văn bản sửa đổi văn bản cũ), `KHAC_NAM`, `NGOAI_KHUNG`,
   `KHONG_CO_TRONG_BANG` (→ [CẦN XÁC MINH], không kết luận hiệu lực từ trí nhớ). Dòng ⚠ `can_kiem` (bảng gốc ghi "trong phạm vi",
   "cần đối chiếu") → hết hiệu lực **một phần / chưa chắc** → ghi rõ, kèm [CẦN XÁC MINH].
-- Tiêu chuẩn: xử lý `BI_THAY_THE`, `NGHI_VAN`, `KHAC_NAM`, `NGOAI_KHUNG` theo bảng "Rà tiêu chuẩn theo khung" của `kcs-kiem-tra`.
+- Lặp lại: `kiem` chỉ in mỗi mã một lần, **không báo lặp**; phải tự đếm mã theo từng dòng danh mục (dùng `so_hieu_vb`, `chuan_hoa_ma` của `phaply.py`).
+- Tiêu chuẩn: xử lý theo mục "Văn bản lặp lại, tiêu chuẩn cũ" của 2.4; `BI_THAY_THE`, `NGHI_VAN`, `KHAC_NAM`, `NGOAI_KHUNG` theo bảng "Rà tiêu chuẩn theo khung" của `kcs-kiem-tra`.
 - Nội dung kỹ thuật tra thư viện số (TCVN 11823, 4054, 13592, QCVN 07...) theo bước tra tiêu chuẩn của skill `kcs-kiem-tra`; ghi điều, trang in.
 - Cơ sở đối chiếu trong bảng lỗi: "Tham chiếu pháp lý dòng PL-xx-nn", "Khung tiêu chuẩn dòng KT-xnnn", "TCVN ... Đy, tr.<in>",
   "bản vẽ <số hiệu> tr.<n>", "bảng tính <tên> tr.<n>".
@@ -127,9 +146,11 @@ Thông thường ≈ C (chính tả, trình bày); [CẦN XÁC MINH] ≈ NV. Ghi
 
 **Đánh dấu Word** (mục 3): chép bản sao vào `01-DU AN\<Ma DA>\02-Ket qua KCS\` với tên `<tên gốc> - KCS - <yymmdd>.docx`;
 KHÔNG đụng file gốc. Dùng công cụ **`.claude\tools\danh-dau-word.ps1 -In <gốc> -Out <bản sao> -Data <marks.json>`**
-(mỗi mục `{"tim": "<đoạn chép đúng từ thuyết minh>", "kieu": "vang"|"het_hieu_luc", "them": "<chữ chèn sau, in đậm>",
-"lan": 1|"tat_ca", "ly_do": "[Lỗi <STT> - <mức>] <lý do>. <cơ sở>.\nĐề nghị <cách sửa>."}` - **`ly_do` bắt buộc cho mọi mục**,
+(mỗi mục `{"tim": "<đoạn chép đúng từ thuyết minh>", "kieu": "vang"|"het_hieu_luc"|"lap_lai", "them": "<chữ chèn, in đậm>",
+"vi_tri": "sau"|"duoi", "lan": 1|"tat_ca", "ly_do": "[Lỗi <STT> - <mức>] <lý do>. <cơ sở>.\nĐề nghị <cách sửa>."}` - **`ly_do` bắt buộc cho mọi mục**,
 lập bảng tổng hợp lỗi TRƯỚC để có STT): nền vàng = `w:highlight yellow` + `w:b`; hết hiệu lực = `w:strike` + `w:shd fill FF0000`;
+lặp lại = `w:strike` + nền vàng, đặt `lan` = 2, 3... để giữ lần đầu; `vi_tri: "duoi"` = thêm dòng mới ngay dưới dòng cũ (mỗi `\n` một dòng;
+danh mục gõ tay "- ", "1." thì ghi cả ký hiệu đó vào `them`; danh mục dạng bảng thì đánh dấu riêng ô tên và ô mã, mỗi ô một mục `duoi`);
 "them" = run in đậm chèn dạng Track Changes (`w:ins`, tác giả "KCS - Claude"); `ly_do` = ghi chú Word gắn đúng đoạn;
 công cụ tự bật Track Changes trong file (`w:trackRevisions`). Công cụ bỏ qua dòng mục lục (TOC), báo các mục KHÔNG THAY
 để sửa chuỗi `tim`. Kiểm tra bằng Word COM: số Comments = số vị trí đánh dấu, `TrackRevisions = True`.

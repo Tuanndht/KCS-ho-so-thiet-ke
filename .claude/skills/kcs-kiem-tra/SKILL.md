@@ -69,7 +69,8 @@ Luôn kèm CL-05 (đối chiếu chéo) khi có từ 2 loại tài liệu. Yêu 
      | Kết quả | Xử lý |
      |---|---|
      | `OK` | đúng khung |
-     | `BI_THAY_THE` | lỗi viện dẫn tiêu chuẩn cũ; đề xuất mã hiện hành trong khung |
+     | `BI_THAY_THE` | lỗi viện dẫn tiêu chuẩn cũ; đề xuất tên và mã hiện hành, chép đúng theo khung. KCS thuyết minh: gạch ngang dòng cũ, thêm dòng mới ngay bên dưới |
+     | Lặp lại (tự đếm, `kiem` không báo) | văn bản, tiêu chuẩn liệt kê từ 2 lần trong danh mục. KCS thuyết minh: gạch ngang các lần sau (quy tắc ở `kcs-thuyet-minh` mục 2.4) |
      | `NGHI_VAN` (chữ đỏ trong khung) | tra hiệu lực bằng `kiem-hieu-luc.py`; chưa chắc thì ghi mức NV |
      | `KHAC_NAM` | lỗi sai năm so với khung |
      | `NGOAI_KHUNG` | nêu để thiết kế giải trình hoặc anh bổ sung khung; không mặc nhiên là sai |
