@@ -8,7 +8,7 @@
    - **Tính hợp lý:** giải pháp kết cấu, sơ đồ nhịp, móng, biện pháp thi công có phù hợp điều kiện địa hình, địa chất, thủy văn, thi công không; kích thước, hàm lượng thép, khối lượng có bất thường không.
    - **Sự phù hợp với tiêu chuẩn:** tra điều khoản cụ thể (thư viện tiêu chuẩn đã mã hóa), ghi số điều và trang.
    - **Rà tiêu chuẩn theo khung (bắt buộc, mọi loại KCS; anh chỉ đạo 24/12/2026):** Khung tiêu chuẩn của dự án (`05-CLAUDE\00-Phap ly\02-Khung tieu chuan\Khung tieu chuan cua du an.doc`) là chuẩn. Mọi tiêu chuẩn, quy chuẩn hồ sơ viện dẫn đều phải đối chiếu với khung, theo mục "Rà tiêu chuẩn theo khung" của skill `kcs-kiem-tra`.
-   Claude tự đánh giá và phân mức (A/B/C/NV) theo phân tích của mình, kể cả vấn đề về tính hợp lý của giải pháp. Mỗi vấn đề ghi rõ lý do và **đề xuất giải pháp cụ thể** ở cuối nội dung lỗi (phiếu không còn cột Đề nghị sửa). Trưởng nhóm quyết định giải pháp cuối cùng (trưởng nhóm chỉ đạo ngày 22/11/2026, thay cho cách hiểu hẹp của QT-01 mục 6). Chỉ ghi NV khi thật sự thiếu dữ liệu để kết luận.
+   Claude tự đánh giá và phân mức (A/B/C/NV) theo phân tích của mình, kể cả vấn đề về tính hợp lý của giải pháp. Mỗi vấn đề ghi rõ lý do và **đề xuất giải pháp cụ thể** ở cuối nội dung lỗi (phiếu không còn cột Đề nghị sửa; riêng phiếu cuối gửi người lập sửa có cột "Chốt đề nghị chỉnh sửa", xem `kcs-kiem-tra` mục C3.5). Trưởng nhóm quyết định giải pháp cuối cùng (trưởng nhóm chỉ đạo ngày 22/11/2026, thay cho cách hiểu hẹp của QT-01 mục 6). Chỉ ghi NV khi thật sự thiếu dữ liệu để kết luận.
 3. **Sau khi KCS:** thống kê lỗi có tính lặp lại vào file đề xuất `00-CHUNG\04-Loi lap lai\Cho duyet\<Ma DA> - De xuat loi lap lai - <yymmdd>.docx` và báo trưởng nhóm.
 4. **Chỉ khi trưởng nhóm duyệt xong** mới cập nhật vào Sổ lỗi lặp lại, rồi chuyển file đề xuất sang `Da duyet`. Không ghi thẳng vào sổ khi chưa duyệt.
 
@@ -71,6 +71,8 @@ Các quy định:
     └── tools/
         ├── doc-word.ps1     ← đọc file Word (quy tắc, checklist, phiếu cũ)
         ├── tao-phieu-kcs.ps1 ← đổ dữ liệu JSON vào mẫu phiếu Word
+        ├── them-cot-chot.py  ← thêm cột "Chốt đề nghị chỉnh sửa" vào phiếu KCS
+        ├── ghi-chu-pdf.py    ← ghi chú KCS lên bản sao PDF (khung đỏ, lời ghi ở lề, mục lục)
         ├── them-dong-word.ps1 ← thêm dòng vào bảng cuối của file Word (các sổ)
         ├── md-sang-word.ps1  ← chuyển văn bản Markdown sang Word (báo cáo khác)
         ├── ghi-lai-so-loi.ps1 ← ghi lại toàn bộ Sổ lỗi lặp lại (chèn, sửa dòng giữa các mục)

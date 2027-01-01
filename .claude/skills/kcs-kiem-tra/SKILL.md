@@ -111,6 +111,12 @@ Mẫu `00-CHUNG\03-Mau\Phieu KCS.docx`: thông tin (Dự án, Mã DA, Chủ đ�
    Tên file không có mã hạng mục, ngày `yymmdd`; phiếu riêng hoặc trùng ngày thì thêm hậu tố (`-BT` bảng tính, `-DUONG`, `-MO`, `-TRU`, `-DAM`…) **và** `NGAY_SO` = `yymmdd-HẬUTỐ`. Công cụ báo `CANH BAO - con o giu cho chua dien` thì bổ sung JSON.
 4. **Sổ theo dõi KCS** (`02-Ket qua KCS\So theo doi KCS.docx`): thêm dòng `[["auto","dd/mm/yyyy","L<n>","<Hạng mục>","<file phiếu>","A / B / C / NV","Tuannd",""]]` bằng `them-dong-word.ps1`. Khi gộp/sửa phiếu làm số dòng hoặc số lỗi thay đổi: ghi lại toàn bộ bảng bằng `ghi-lai-so-loi.ps1 -File "<sổ theo dõi>" -Data <json các dòng, cột # ghi số>`.
 
+5. **Phiếu cuối để người lập sửa hồ sơ** (anh chỉ đạo 01/01/2027, cầu CADA): khi anh yêu cầu gộp, gom mọi phiếu của lần kiểm thành **một phiếu**, hậu tố `-TH`:
+   - Mỗi lỗi một ý ngắn: `<file> tr.x: sai gì`. Các lỗi cùng chỗ, cùng cách sửa thì gộp. Cột Kiểm tra chỉ ghi căn cứ và ảnh hưởng (giá trị của hồ sơ để trong ngoặc).
+   - Cách sửa nằm ở cột **"Chốt đề nghị chỉnh sửa"** ngay sau cột Kiểm tra, không lặp trong Nội dung lỗi. Ghi giá trị mới cụ thể (vd `Av = 157 mm²`), không ghi "xem lại".
+   - Trong JSON thêm trường `"chot"` cho từng lỗi; tạo phiếu xong chạy `python -X utf8 .claude\tools\them-cot-chot.py "<phieu.json>" "<phieu.docx>"`.
+   - Các đề nghị trong cùng phiếu không được mâu thuẫn nhau (một đại lượng chỉ có một giá trị sửa).
+
 ### C4. Đề xuất lỗi lặp lại (chờ duyệt)
 1. So lỗi trong phiếu với sổ; lỗi có tính chung viết một câu (đối tượng + sai thế nào), không tên dự án; xếp mục A/B/C/D.
 2. Markdown → `md-sang-word.ps1` ra `00-CHUNG\04-Loi lap lai\Cho duyet\<Ma DA> - De xuat loi lap lai - <yymmdd>[-HẬUTỐ].docx`, bảng `# | Mô tả lỗi | Đề xuất | Duyệt` (Đề xuất: `Thêm mới vào mục X` / `Gộp vào <mã>` / `Trùng <mã>, không thêm`).
@@ -123,5 +129,25 @@ Mẫu `00-CHUNG\03-Mau\Phieu KCS.docx`: thông tin (Dự án, Mã DA, Chủ đ�
 - Biên tập cho thống nhất: bổ sung số trang, giá trị cụ thể cho câu anh rút gọn; cột Kiểm tra theo cách anh làm (anh để trống thì để trống); bảng II chỉ giữ dòng liên quan lỗi còn lại; cập nhật `CHUA_KIEM` (số lỗi viện dẫn), số lượng theo mức.
 - Tạo lại phiếu từ JSON (cùng tên file), cập nhật Sổ theo dõi; nếu anh yêu cầu thì cập nhật sổ lỗi (mục C4).
 
-### C6. Báo cáo trong chat
+- **Cột "Chốt đề nghị chỉnh sửa" do anh sửa là quyết định cuối.** Luôn đọc lại phiếu trên đĩa trước khi làm bước sau:
+
+  | Anh ghi | Hiểu là |
+  |---|---|
+  | "Bỏ qua", "Không cần sửa", "Để như cũ", "đã đúng" (kể cả ghi sau đề nghị cũ, vd `...=> bỏ qua`) | Không yêu cầu sửa, không ghi chú lên PDF, không đưa vào sổ lỗi |
+  | "Kiểm tra", "Ghi chú kiểm tra" | Ghi chú dạng **Kiểm tra**, nêu hai giá trị đang lệch, không khẳng định sai |
+  | "Chỉnh sửa", "Sửa", "Đề nghị sửa" | Giữ đề nghị sửa đã nêu, kèm giá trị mới |
+  | Câu anh viết mới | Dùng đúng ý anh, thay đề nghị cũ |
+
+- Phiếu đang mở trong Word (có file `~$...`): không ghi đè; lưu tên mới hoặc báo anh các chỗ cần sửa.
+- Em nêu sai thì nói rõ và rút lỗi, không lặng lẽ bỏ.
+
+### C6. Ghi chú lên PDF cho người sửa (khi anh yêu cầu)
+Dùng `.claude\tools\ghi-chu-pdf.py` (cách dùng và mẫu JSON ở đầu file). Quy định:
+- Chỉ ghi lên **bản sao** `02-Ket qua KCS\<tên gốc> - KCS ghi chu.pdf`. File đã có thì kiểm anh đã sửa chưa trước khi ghi đè. Không thêm, bớt trang để số trang vẫn khớp phiếu.
+- Chỉ ghi các mục anh giữ lại ở cột chốt. Mỗi ghi chú: `Mục n (mức)` + cách sửa + giá trị mới, 1-3 câu.
+- Khoanh **đúng ô số cần sửa**, ở mọi trang có số đó và các trang dùng lại kết quả (bảng RF); lời ghi ở lề phải. Chạy `--dong` để lấy tọa độ.
+- Xuất ảnh mọi trang có ghi chú để xem lại: khung đúng số, không đè dòng bên cạnh, đường nối không gạch ngang số.
+- Báo anh: số ghi chú từng file, mục nào không ghi và lý do.
+
+### C7. Báo cáo trong chat
 Ngắn gọn: số lỗi theo mức, 3-5 lỗi quan trọng, phần chưa kiểm, đường dẫn phiếu và file đề xuất; nêu rõ chỗ em đã làm khác thông thường hoặc cần anh quyết định.
